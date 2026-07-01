@@ -120,13 +120,13 @@ export default function Content() {
                 <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                   <button
                     onClick={() => { setEditingId(item.id); setShowEditor(true); }}
-                    className="p-1.5 rounded-lg text-slate-400 hover:text-accent hover:bg-accent/10"
+                    className="p-2.5 rounded-lg text-slate-400 hover:text-accent hover:bg-accent/10"
                   >
                     <Edit2 className="w-3.5 h-3.5" />
                   </button>
                   <button
                     onClick={() => deleteContent(item.id)}
-                    className="p-1.5 rounded-lg text-slate-400 hover:text-red-400 hover:bg-red-400/10"
+                    className="p-2.5 rounded-lg text-slate-400 hover:text-red-400 hover:bg-red-400/10"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -160,7 +160,7 @@ export default function Content() {
       {/* Editor Modal */}
       {showEditor && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm" onClick={() => setShowEditor(false)}>
-          <div className="glass-strong rounded-2xl border border-white/10 w-full max-w-3xl max-h-[90vh] overflow-hidden flex flex-col" onClick={e => e.stopPropagation()}>
+          <div className="glass-strong rounded-2xl border border-white/10 w-full max-w-3xl mx-4 max-h-[90vh] overflow-hidden flex flex-col" onClick={e => e.stopPropagation()}>
             {/* Editor Header */}
             <div className="p-4 border-b border-white/5 flex items-center justify-between flex-shrink-0">
               <h3 className="text-lg font-semibold text-white">{editingId ? 'Edit Content' : 'Create Content'}</h3>

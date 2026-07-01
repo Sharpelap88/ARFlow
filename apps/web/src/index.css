@@ -11,10 +11,21 @@
     --xaip-surface: rgba(0, 240, 255, 0.05);
     --xaip-border: rgba(0, 240, 255, 0.2);
   }
-  
+
   body {
     @apply bg-black text-white;
     -webkit-tap-highlight-color: transparent;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+
+  /* Minimum touch target for all interactive elements */
+  button, a, input, select, textarea, [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  input[type="text"], input[type="email"], input[type="tel"], input[type="password"] {
+    min-height: 44px;
   }
 }
 

@@ -132,10 +132,10 @@ export default function Employees() {
             <div className="flex items-center justify-between pt-3 border-t border-white/5">
               <span className="text-xs text-slate-500">{emp.projects} projects</span>
               <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                <button className="p-1.5 rounded-lg text-slate-400 hover:text-accent hover:bg-accent/10">
+                <button className="p-2.5 rounded-lg text-slate-400 hover:text-accent hover:bg-accent/10">
                   <Edit2 className="w-3.5 h-3.5" />
                 </button>
-                <button className="p-1.5 rounded-lg text-slate-400 hover:text-red-400 hover:bg-red-400/10">
+                <button className="p-2.5 rounded-lg text-slate-400 hover:text-red-400 hover:bg-red-400/10">
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
               </div>
@@ -147,7 +147,7 @@ export default function Employees() {
       {/* Detail Modal */}
       {showDetail && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm" onClick={() => setShowDetail(null)}>
-          <div className="glass-strong rounded-2xl p-6 border border-white/10 w-full max-w-lg max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
+          <div className="glass-strong rounded-2xl p-6 border border-white/10 w-full max-w-lg mx-4 max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
             <div className="flex items-center gap-4 mb-6">
               <div className="w-16 h-16 rounded-full bg-gradient-to-br from-primary/30 via-accent/30 to-secondary/30 flex items-center justify-center text-lg font-bold text-white">
                 {showDetail.avatar}

@@ -63,12 +63,12 @@ export default function Dashboard() {
   return (
     <div className="space-y-6 animate-fade-in">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-white">Dashboard</h1>
           <p className="text-slate-400 text-sm mt-1">Overview of your XAIP platform</p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex gap-2 flex-wrap">
           {['24h', '7d', '30d', '90d'].map((r) => (
             <button
               key={r}
@@ -152,7 +152,7 @@ export default function Dashboard() {
 
       {/* Top Performing Cards */}
       <div className="glass rounded-xl border border-white/5 overflow-hidden">
-        <div className="p-5 border-b border-white/5 flex items-center justify-between">
+        <div className="p-5 border-b border-white/5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <h3 className="font-semibold text-white flex items-center gap-2">
             <MousePointer className="w-4 h-4 text-accent" />
             Top Performing Cards
@@ -161,8 +161,8 @@ export default function Dashboard() {
             View All →
           </button>
         </div>
-        <div className="overflow-x-auto">
-          <table className="w-full">
+        <div className="overflow-x-auto -mx-px">
+          <table className="w-full min-w-[600px]">
             <thead>
               <tr className="text-xs text-slate-500 border-b border-white/5">
                 <th className="text-left px-5 py-3 font-medium">Name</th>

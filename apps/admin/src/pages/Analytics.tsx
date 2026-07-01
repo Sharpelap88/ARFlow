@@ -51,12 +51,12 @@ export default function Analytics() {
 
   return (
     <div className="space-y-6 animate-fade-in">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-white">Analytics</h1>
           <p className="text-slate-400 text-sm mt-1">Deep dive into scan metrics & engagement</p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex gap-2 flex-wrap">
           {['7d', '30d', '90d', '1y'].map(r => (
             <button
               key={r}
@@ -82,7 +82,7 @@ export default function Analytics() {
           </h3>
           <span className="text-xs text-slate-500">{trendData.reduce((a, b) => a + b, 0).toLocaleString()} total scans</span>
         </div>
-        <div className="h-56 flex items-end gap-[3px]">
+        <div className="h-48 sm:h-56 flex items-end gap-[3px]">
           {trendData.map((v, i) => (
             <div key={i} className="flex-1 flex flex-col justify-end group relative">
               <div

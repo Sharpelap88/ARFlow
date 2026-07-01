@@ -65,31 +65,33 @@ export default function SettingsPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-        {/* Sidebar */}
-        <div className="lg:col-span-1 space-y-2">
-          {sections.map(s => {
-            const Icon = s.icon;
-            return (
-              <button
-                key={s.id}
-                onClick={() => setActiveSection(s.id)}
-                className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left transition-all ${
-                  activeSection === s.id
-                    ? 'bg-primary/10 text-primary border border-primary/20'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-white/5 border border-transparent'
-                }`}
-              >
-                <Icon className="w-5 h-5 flex-shrink-0" />
-                <div className="min-w-0">
-                  <p className="text-sm font-medium">{s.label}</p>
-                  <p className="text-xs opacity-60 truncate">{s.description}</p>
-                </div>
-                <ChevronRight className="w-4 h-4 ml-auto flex-shrink-0 opacity-40" />
-              </button>
-            );
-          })}
+        {/* Sidebar - horizontal scroll on mobile, vertical on desktop */}
+        <div className="lg:col-span-1">
+          <div className="flex lg:flex-col gap-2 overflow-x-auto pb-2 lg:pb-0 -mx-4 px-4 lg:mx-0 lg:px-0">
+            {sections.map(s => {
+              const Icon = s.icon;
+              return (
+                <button
+                  key={s.id}
+                  onClick={() => setActiveSection(s.id)}
+                  className={`flex items-center gap-3 px-4 py-3 rounded-xl text-left transition-all flex-shrink-0 lg:w-full ${
+                    activeSection === s.id
+                      ? 'bg-primary/10 text-primary border border-primary/20'
+                      : 'text-slate-400 hover:text-slate-200 hover:bg-white/5 border border-transparent'
+                  }`}
+                >
+                  <Icon className="w-5 h-5 flex-shrink-0" />
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium whitespace-nowrap">{s.label}</p>
+                    <p className="text-xs opacity-60 truncate hidden lg:block">{s.description}</p>
+                  </div>
+                  <ChevronRight className="w-4 h-4 ml-auto flex-shrink-0 opacity-40 hidden lg:block" />
+                </button>
+              );
+            })}
+          </div>
 
-          <div className="pt-4 border-t border-white/5 space-y-2">
+          <div className="hidden lg:block pt-4 border-t border-white/5 space-y-2 mt-4">
             <button className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-400 hover:text-slate-200 hover:bg-white/5 transition-all">
               <User className="w-5 h-5" />
               <span className="text-sm">Account</span>

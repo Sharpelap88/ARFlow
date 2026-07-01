@@ -78,8 +78,8 @@ export default function Cards() {
 
       {/* Cards Table */}
       <div className="glass rounded-xl border border-white/5 overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full">
+        <div className="overflow-x-auto -mx-px">
+          <table className="w-full min-w-[700px]">
             <thead>
               <tr className="text-xs text-slate-500 border-b border-white/5">
                 <th className="text-left px-5 py-3 font-medium">Card</th>
@@ -124,21 +124,21 @@ export default function Cards() {
                     <div className="flex items-center justify-end gap-2">
                       <button
                         onClick={() => setPreviewId(previewId === card.id ? null : card.id)}
-                        className="p-1.5 rounded-lg text-slate-400 hover:text-primary hover:bg-primary/10 transition-colors"
+                        className="p-2.5 rounded-lg text-slate-400 hover:text-primary hover:bg-primary/10 transition-colors"
                         title="QR Preview"
                       >
                         <QrCode className="w-4 h-4" />
                       </button>
                       <button
                         onClick={() => { setEditingId(card.id); setShowForm(true); }}
-                        className="p-1.5 rounded-lg text-slate-400 hover:text-accent hover:bg-accent/10 transition-colors"
+                        className="p-2.5 rounded-lg text-slate-400 hover:text-accent hover:bg-accent/10 transition-colors"
                         title="Edit"
                       >
                         <Edit2 className="w-4 h-4" />
                       </button>
                       <button
                         onClick={() => deleteCard(card.id)}
-                        className="p-1.5 rounded-lg text-slate-400 hover:text-red-400 hover:bg-red-400/10 transition-colors"
+                        className="p-2.5 rounded-lg text-slate-400 hover:text-red-400 hover:bg-red-400/10 transition-colors"
                         title="Delete"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -185,7 +185,7 @@ export default function Cards() {
       {/* Create/Edit Form Modal */}
       {showForm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm" onClick={() => setShowForm(false)}>
-          <div className="glass-strong rounded-2xl p-6 border border-white/10 w-full max-w-lg max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
+          <div className="glass-strong rounded-2xl p-6 border border-white/10 w-full max-w-lg mx-4 max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-lg font-semibold text-white">{editingId ? 'Edit Card' : 'Create New Card'}</h3>
               <button onClick={() => setShowForm(false)} className="text-slate-400 hover:text-white">
