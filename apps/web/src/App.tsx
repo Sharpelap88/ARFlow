@@ -3,6 +3,7 @@ import { ARScene } from "./scenes/ARScene";
 import { LandingScreen } from "./components/LandingScreen";
 import { LoadingOverlay } from "./components/LoadingOverlay";
 import { FloatingUI } from "./components/FloatingUI";
+import { AIAssistant } from "./components/AIAssistant";
 import { useStore } from "./store";
 
 function App() {
@@ -40,6 +41,7 @@ function App() {
         <>
           <ARScene />
           <FloatingUI />
+          <AIAssistant />
         </>
       )}
     </div>

@@ -1,43 +1,57 @@
-# XAIP - XEQT AR Identity Platform
+# ARFlow — AI-Powered AR Experience Builder
 
-## Overview
-WebAR application that transforms physical business cards, apparel, and merchandise into interactive holographic experiences.
+> **Formerly XAIP** — Rebranded to reflect the broader vision: an open-source, AI-powered WebAR platform where businesses create interactive AR experiences from a web dashboard.
+
+## Vision
+
+ARFlow transforms physical touchpoints into interactive holographic experiences. No coding required.
+
+**Upload:**
+- Logo, brand colors, marker artwork
+- 3D models, videos, product images
+- Contact details, social links, call-to-action buttons
+- Custom animations and content modules
+
+**Generate:**
+- QR codes for any physical surface
+- WebAR experiences (no app install)
+- Analytics dashboards
+- Shareable links
+
+**Use Cases:**
+- Business cards
+- Conference badges & employee apparel
+- Product packaging & grain silo signage
+- Vehicle branding & construction site boards
+- Posters, brochures, exhibition stands
+- T-shirts, hoodies, caps, stickers
+- Pull-up banners, laptop skins, mousepads, notebooks
 
 ## Tech Stack
 - **Frontend:** React + TypeScript + Vite + Three.js + React Three Fiber + MindAR + GSAP
-- **Backend:** Node.js + FastAPI
-- **Database:** PostgreSQL
+- **Backend:** FastAPI + PostgreSQL + Redis
 - **Storage:** S3-compatible
-- **Auth:** Auth.js
+- **Auth:** Auth.js (JWT)
 - **Hosting:** Docker + Cloudflare
 
-## Project Structure
-```
-xaip/
-├── apps/
-│   ├── web/          # WebAR experience (React + Vite + Three.js)
-│   ├── admin/        # Admin portal (React + Vite)
-│   └── api/          # Backend API (FastAPI + Node.js)
-├── packages/
-│   ├── ui/           # Shared UI components
-│   ├── types/        # Shared TypeScript types
-│   └── 3d/           # 3D assets pipeline
-├── docs/             # Architecture & design docs
-├── infra/            # Docker, CI/CD, K8s configs
-└── assets/           # 3D models, markers, brand assets
-```
+## Multi-Tenant Architecture
+Each company gets:
+- Isolated workspace with unique subdomain
+- Custom branding (colors, logo, fonts)
+- Own markers, content, and analytics
+- Role-based access (admin, editor, viewer)
 
-## Status: INIT
+## Project Status: INIT
 
 ## Quick Start
 ```bash
-cd xaip
-docker compose up -d  # Start all services
+cd arflow
+docker compose up -d
 ```
 
 ## Live URL
-- WebAR: https://ar.xeqt.co.za
-- Admin: https://ar-admin.xeqt.co.za
+- WebAR: https://arflow.io
+- Admin: https://admin.arflow.io
 
 ---
 *Last Updated: 2026-07-01*

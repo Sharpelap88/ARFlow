@@ -1,11 +1,9 @@
-from fastapi import FastAPI, HTTPException, Depends
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from contextlib import asynccontextmanager
-import os
 
-from .routers import auth, users, cards, markers, content, analytics, media, campaigns, employees, qr
 from .database import engine, Base
+from .routers import auth, users, cards, markers, content, analytics, media, campaigns, employees, qr
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -15,8 +13,8 @@ async def lifespan(app: FastAPI):
     # Shutdown
 
 app = FastAPI(
-    title="XAIP API",
-    description="XEQT AR Identity Platform API",
+    title="ARFlow API",
+    description="ARFlow - AI-Powered AR Experience Builder",
     version="0.1.0",
     lifespan=lifespan
 )
@@ -24,14 +22,11 @@ app = FastAPI(
 # CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Configure for production
+    allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-# Auth scheme
-security = HTTPBearer(auto_error=False)
 
 # Include routers
 app.include_router(auth.router, prefix="/api/auth", tags=["Authentication"])
@@ -47,4 +42,4 @@ app.include_router(qr.router, prefix="/api/qr", tags=["QR Codes"])
 
 @app.get("/health")
 def health_check():
-    return {"status": "ok", "service": "xaip-api"}
+    return {"status": "ok", "service": "arflow-api"}
