@@ -12,11 +12,11 @@ function AIAutomationScene() {
   const groupRef = useRef<THREE.Group>(null);
 
   const nodes = useMemo(() => [
-    { id: "input", label: "DATA", pos: [-2, 1, 0], color: "#00f0ff" },
-    { id: "agent1", label: "AI AGENT", pos: [0, 1.5, 0], color: "#7000ff" },
-    { id: "agent2", label: "MCP", pos: [0, 0.5, 0], color: "#ff00a0" },
-    { id: "process", label: "PROCESS", pos: [2, 1, 0], color: "#00f0ff" },
-    { id: "output", label: "OUTPUT", pos: [2, -0.5, 0], color: "#00ff88" },
+    { id: "input", label: "DATA", pos: [-2, 1, 0] as [number, number, number], color: "#00f0ff" },
+    { id: "agent1", label: "AI AGENT", pos: [0, 1.5, 0] as [number, number, number], color: "#7000ff" },
+    { id: "agent2", label: "MCP", pos: [0, 0.5, 0] as [number, number, number], color: "#ff00a0" },
+    { id: "process", label: "PROCESS", pos: [2, 1, 0] as [number, number, number], color: "#00f0ff" },
+    { id: "output", label: "OUTPUT", pos: [2, -0.5, 0] as [number, number, number], color: "#00ff88" },
   ], []);
 
   useFrame(({ clock }) => {

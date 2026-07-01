@@ -12,7 +12,7 @@ services:
     volumes:
       - xaip_db_data:/var/lib/postgresql/data
     ports:
-      - "5433:5432"
+      - "5434:5432"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U xaip"]
       interval: 5s
@@ -24,7 +24,7 @@ services:
     image: redis:7-alpine
     container_name: xaip-redis
     ports:
-      - "6380:6379"
+      - "6381:6379"
 
   # API Backend (FastAPI)
   xaip-api:

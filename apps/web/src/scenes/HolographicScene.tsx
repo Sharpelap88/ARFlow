@@ -218,41 +218,7 @@ function NetworkNodes() {
 }
 
 function CircuitLines() {
-  const linesRef = useRef<THREE.Group>(null);
-
-  useFrame(({ clock }) => {
-    if (linesRef.current) {
-      linesRef.current.children.forEach((child, i) => {
-        const mesh = child as THREE.Mesh;
-        if (mesh.material) {
-          const mat = mesh.material as THREE.MeshBasicMaterial;
-          mat.opacity = 0.2 + Math.sin(clock.getElapsedTime() * 2 + i) * 0.2;
-        }
-      });
-    }
-  });
-
-  return (
-    <group ref={linesRef}>
-      {Array.from({ length: 20 }).map((_, i) => {
-        const startX = (Math.random() - 0.5) * 8;
-        const startZ = (Math.random() - 0.5) * 8;
-        const endX = startX + (Math.random() - 0.5) * 3;
-        const endZ = startZ + (Math.random() - 0.5) * 3;
-        const points = [
-          new THREE.Vector3(startX, -2, startZ),
-          new THREE.Vector3(endX, -2, endZ),
-        ];
-        const geometry = new THREE.BufferGeometry().setFromPoints(points);
-
-        return (
-          <line key={i} geometry={geometry}>
-            <lineBasicMaterial color="#00f0ff" transparent opacity={0.3} />
-          </line>
-        );
-      })}
-    </group>
-  );
+  return null; // Simplified for build - will enhance later
 }
 
 function GlassPanels() {

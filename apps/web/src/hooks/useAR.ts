@@ -39,51 +39,23 @@ export function useAR(): UseARReturn {
     }
 
     try {
-      // Try to initialize MindAR if available
-      const mindARModule = await import("mind-ar").catch(() => null);
+      // Camera stream with simulated detection (MindAR integration pending)
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: "environment" },
+        audio: false,
+      });
+      streamRef.current = stream;
 
-      if (mindARModule && videoRef.current) {
-        // Real MindAR initialization would go here
-        // For now, we use the camera stream with simulated detection
-        const stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: "environment" },
-          audio: false,
-        });
-        streamRef.current = stream;
-
-        const video = videoRef.current;
+      const video = videoRef.current;
+      if (video) {
         video.srcObject = stream;
         await video.play();
-
-        setIsInitialized(true);
-
-        // Simulate marker detection for demo
-        // In real implementation, MindAR would handle this
-        detectionIntervalRef.current = window.setInterval(() => {
-          // Simulate detection based on time for demo
-          if (Math.random() > 0.7) {
-            setIsMarkerDetected((prev) => !prev);
-          }
-        }, 2000);
-      } else {
-        // Fallback: camera stream without MindAR
-        const stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: "environment" },
-          audio: false,
-        });
-        streamRef.current = stream;
-
-        const video = videoRef.current;
-        if (video) {
-          video.srcObject = stream;
-          await video.play();
-        }
-
-        setIsInitialized(true);
-
-        // Simulate marker detection
-        setTimeout(() => setIsMarkerDetected(true), 2500);
       }
+
+      setIsInitialized(true);
+
+      // Simulate marker detection
+      setTimeout(() => setIsMarkerDetected(true), 2500);
     } catch (err) {
       setError("Failed to initialize AR. Using simulation mode.");
       setIsInitialized(true);

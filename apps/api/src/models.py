@@ -190,5 +190,5 @@ class MediaAsset(Base):
     type = Column(String, nullable=False)  # 3d_model, image, video, audio, pattern
     url = Column(String, nullable=False)
     size_bytes = Column(Integer)
-    metadata = Column(JSON, default=dict)
+    asset_metadata = Column(JSON, default=dict)
     created_at = Column(DateTime(timezone=True), server_default=func.now())

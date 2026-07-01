@@ -28,7 +28,6 @@ export default defineConfig({
       output: {
         manualChunks: {
           three: ['three', '@react-three/fiber', '@react-three/drei'],
-          ar: ['mind-ar'],
           vendor: ['react', 'react-dom', 'react-router-dom', 'gsap'],
         },
       },
